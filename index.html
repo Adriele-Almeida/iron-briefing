@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iron Supply Tattoo - Briefing</title>
+    <!-- Carregamento do Tailwind CSS para os estilos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos personalizados para a animação do menu expansível (Accordion) */
+        .accordion-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, opacity 0.5s ease-in-out;
+        }
+        .accordion-content.open {
+            max-height: 2500px; /* Altura suficiente para o texto longo */
+            opacity: 1;
+        }
+        .chevron {
+            transition: transform 0.3s ease;
+        }
+        .chevron.open {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-[#050505] text-zinc-300 font-sans selection:bg-orange-500/30">
+
+    <div class="max-w-3xl mx-auto px-6 py-12 relative z-10">
+        
+        <!-- Cabeçalho -->
+        <header class="flex flex-col items-center text-center mb-12 animate-fade-in-down">
+            <h2 class="text-orange-500 text-xs tracking-[0.3em] uppercase mb-2 font-semibold">Cliente</h2>
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-2 tracking-tight">Iron Supply Tattoo</h1>
+            <p class="text-zinc-500 font-mono text-sm tracking-widest border border-zinc-800 px-4 py-1 rounded-full mt-2 bg-zinc-900/50">
+                Suprimentos para tatuagens
+            </p>
+        </header>
+
+        <!-- Cartão da Bio -->
+        <section class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 mb-10 relative overflow-hidden group hover:border-zinc-700 transition-colors">
+            <div class="mb-5">
+                <h4 class="text-zinc-500 text-[10px] uppercase tracking-[0.2em] mb-1 font-bold">Nome do Perfil</h4>
+                <p class="text-zinc-200 font-semibold text-lg">Iron Supply Tattoo | Suprimentos • BH</p>
+            </div>
+            
+            <div>
+                <h4 class="text-zinc-500 text-[10px] uppercase tracking-[0.2em] mb-3 font-bold">Bio</h4>
+                <p class="whitespace-pre-line text-zinc-300 font-medium leading-relaxed">🚀+7 anos de legado
+✨Máquinas e insumos premium para tatuadores exigentes de MG
+🏆1ª de BH com importação própria
+🫟Cartuchos Tiger Eyes
+👇 Entrega rápida</p>
+            </div>
+        </section>
+
+        <!-- Botões de Ação -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
+            <a 
+                href="https://www.instagram.com/iron_supply.oficial/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="flex items-center justify-center gap-3 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-orange-500/50 transition-all duration-300 py-4 px-6 rounded-xl group"
+            >
+                <!-- Ícone Instagram -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="drop-shadow-[0_0_8px_rgba(249,115,22,0.8)] text-orange-500">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                <span class="font-semibold text-zinc-200 group-hover:text-white transition-colors">Instagram</span>
+            </a>
+            <a 
+                href="https://wa.me/5531988551275" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="flex items-center justify-center gap-3 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-green-500/60 transition-all duration-300 py-4 px-6 rounded-xl group shadow-[0_0_15px_rgba(34,197,94,0.05)] hover:shadow-[0_0_20px_rgba(34,197,94,0.15)]"
+            >
+                <!-- Ícone WhatsApp -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="drop-shadow-[0_0_8px_rgba(34,197,94,0.8)] text-green-400">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                <span class="font-semibold text-zinc-200 group-hover:text-white transition-colors">WhatsApp</span>
+            </a>
+        </section>
+
+        <!-- Secção de Informações Interativas -->
+        <section class="mb-16">
+            <h3 class="text-xs tracking-[0.2em] text-zinc-500 uppercase mb-6 flex items-center gap-4">
+                <span class="h-px bg-zinc-800 flex-1"></span>
+                Diretrizes Estratégicas
+                <span class="h-px bg-zinc-800 flex-1"></span>
+            </h3>
+            
+            <div class="flex flex-col gap-2" id="accordion-container">
+                
+                <!-- Item: Quem é -->
+                <div class="border border-zinc-800 rounded-lg overflow-hidden bg-zinc-950/50 backdrop-blur-sm mb-4 hover:border-zinc-700 transition-colors duration-300">
+                    <button class="accordion-btn w-full px-6 py-4 flex justify-between items-center text-left focus:outline-none">
+                        <span class="text-zinc-100 font-medium tracking-wide uppercase text-sm">Quem é</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chevron text-orange-500 drop-shadow-[0_0_5px_rgba(249,115,22,0.8)]"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-5 text-zinc-400 text-sm leading-relaxed whitespace-pre-wrap">A Iron Supply é uma loja de suprimentos premium para tatuagem, localizada em Belo Horizonte.
+A comunicação deve posicionar a marca como estrutura de confiança para tatuadores profissionais.</div>
+                    </div>
+                </div>
+
+                <!-- Item: Posicionamento -->
+                <div class="border border-zinc-800 rounded-lg overflow-hidden bg-zinc-950/50 backdrop-blur-sm mb-4 hover:border-zinc-700 transition-colors duration-300">
+                    <button class="accordion-btn w-full px-6 py-4 flex justify-between items-center text-left focus:outline-none">
+                        <span class="text-zinc-100 font-medium tracking-wide uppercase text-sm">Posicionamento</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chevron text-orange-500 drop-shadow-[0_0_5px_rgba(249,115,22,0.8)]"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-5 text-zinc-400 text-sm leading-relaxed whitespace-pre-wrap">A força está em importação própria e certificação avisa
+Maiden Imports faz parte do Grupo Iron Supply Empresas.
+Cartuchos próprios, entrega rápida, produtos premium e controle de qualidade.</div>
+                    </div>
+                </div>
+
+                <!-- Item: Público-alvo -->
+                <div class="border border-zinc-800 rounded-lg overflow-hidden bg-zinc-950/50 backdrop-blur-sm mb-4 hover:border-zinc-700 transition-colors duration-300">
+                    <button class="accordion-btn w-full px-6 py-4 flex justify-between items-center text-left focus:outline-none">
+                        <span class="text-zinc-100 font-medium tracking-wide uppercase text-sm">Público-alvo</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chevron text-orange-500 drop-shadow-[0_0_5px_rgba(249,115,22,0.8)]"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-5 text-zinc-400 text-sm leading-relaxed whitespace-pre-wrap">Tatuadores profissionais que já entendem do mercado, valorizam performance, procedência, produto confiável e não querem explicações básicas.</div>
+                    </div>
+                </div>
+
+                <!-- Item: Objetivo -->
+                <div class="border border-zinc-800 rounded-lg overflow-hidden bg-zinc-950/50 backdrop-blur-sm mb-4 hover:border-zinc-700 transition-colors duration-300">
+                    <button class="accordion-btn w-full px-6 py-4 flex justify-between items-center text-left focus:outline-none">
+                        <span class="text-zinc-100 font-medium tracking-wide uppercase text-sm">Objetivo</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chevron text-orange-500 drop-shadow-[0_0_5px_rgba(249,115,22,0.8)]"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-5 text-zinc-400 text-sm leading-relaxed whitespace-pre-wrap">Posicionar a marca como referência em suprimentos premium para tatuadores exigentes.</div>
+                    </div>
+                </div>
+
+                <!-- Item: Marco na História da Iron (Manifesto) -->
+                <div class="border border-zinc-800 rounded-lg overflow-hidden bg-zinc-950/50 backdrop-blur-sm mb-4 hover:border-zinc-700 transition-colors duration-300">
+                    <button class="accordion-btn w-full px-6 py-4 flex justify-between items-center text-left focus:outline-none">
+                        <span class="text-zinc-100 font-medium tracking-wide uppercase text-sm">Marco na História da Iron</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chevron text-orange-500 drop-shadow-[0_0_5px_rgba(249,115,22,0.8)]"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-5">
+                            
+                            <a 
+                                href="https://www.instagram.com/reel/DVi-T6JDZsV/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="flex items-center gap-4 p-4 mb-6 bg-zinc-900/50 border border-zinc-800 rounded-xl hover:border-orange-500/60 transition-colors group w-full"
+                            >
+                                <div class="p-3 bg-black rounded-lg border border-zinc-800 group-hover:border-orange-500/50 transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="drop-shadow-[0_0_8px_rgba(249,115,22,0.8)] text-orange-500"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                                </div>
+                                <div>
+                                    <span class="block text-sm text-zinc-400 mb-1">Assistir ao Manifesto</span>
+                                    <span class="block font-medium text-orange-400 group-hover:text-orange-300 transition-colors">Ver Reel no Instagram →</span>
+                                </div>
+                            </a>
+
+                            <div class="font-mono text-sm sm:text-base leading-loose text-zinc-400 pl-4 border-l-2 border-orange-500/30 whitespace-pre-line">Em Belo Horizonte…
+nasceu algo maior do que uma loja.
+Nasceu um movimento.
+A Iron Supply nunca foi apenas comércio.
+Sempre foi compromisso com o artista.
+Compromisso com qualidade.
+Compromisso com evolução.
+Mas por muito tempo…
+dependíamos de terceiros.
+Dependíamos de importadores.
+Dependíamos de decisões que não estavam nas nossas mãos.
+E quem quer liderar…
+precisa ter controle.
+Hoje, a história muda.
+A Iron Supply adquiriu uma empresa com certificação da ANVISA.
+Nos tornamos a primeira loja de suprimentos para tatuagem em Belo Horizonte
+com capacidade própria de importação.
+Sem intermediários.
+Sem limitações.
+Sem depender de outros mercados.
+E não paramos por aí.
+Essa aquisição já traz consigo uma marca de cartuchos reconhecida no mercado.
+A Tiger Eyes.
+Agora, além de importar…
+nós temos nossos próprios cartuchos.
+Somos a primeira loja em Belo Horizonte
+com marca própria de cartuchos e estrutura própria de importação.
+Isso significa mais controle de qualidade.
+Mais competitividade.
+Mais inovação.
+Mais força para o tatuador mineiro.
+Hoje nasce oficialmente a Maiden Imports.
+Uma empresa criada para elevar o padrão do mercado.
+Iron Supply e Maiden Imports.
+Importação própria.
+Marca própria.
+Independência real.
+Atacado e varejo
+Não é apenas crescimento.
+É posicionamento.
+Não é apenas expansão.
+É domínio de mercado.
+O jogo mudou.
+E agora… nós escrevemos as regras.
+Iron Supply.
+Não é sobre vender suprimentos.
+É sobre construir legado.
+Evolução construída com estratégia.</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Script para interatividade dos painéis -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('.accordion-btn');
+
+            buttons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const content = button.nextElementSibling;
+                    const chevron = button.querySelector('.chevron');
+                    const isOpen = content.classList.contains('open');
+
+                    // Fecha todos os outros antes de abrir o novo
+                    document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('open'));
+                    document.querySelectorAll('.chevron').forEach(c => c.classList.remove('open'));
+
+                    // Se não estava aberto, abre-o
+                    if (!isOpen) {
+                        content.classList.add('open');
+                        chevron.classList.add('open');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
