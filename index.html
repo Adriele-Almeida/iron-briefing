@@ -6,16 +6,15 @@
     <title>Guia de Gravação - Sem Plano B</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Apenas Montserrat (Corporativa) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Montserrat', sans-serif;
             background-color: #EFEBE4;
             color: #3E2723;
         }
-        .font-serif-title { font-family: 'Playfair Display', serif; }
-        .font-calligraphy { font-family: 'Alex Brush', cursive; font-size: 2.8rem; line-height: 1.2; }
+        
         .neon-gold {
             color: #D4AF37;
             text-shadow: 0 0 5px rgba(212, 175, 55, 0.4), 0 0 10px rgba(212, 175, 55, 0.2);
@@ -30,37 +29,35 @@
             border: 1px solid rgba(62, 39, 35, 0.05);
             box-shadow: 6px 6px 15px rgba(0,0,0,0.06), -6px -6px 15px rgba(255,255,255,0.9);
             color: #3E2723;
+            transition: all 0.3s ease;
         }
-        .btn-3d {
+        
+        /* Estilos para blocos marcados como concluídos */
+        .card-completed {
+            opacity: 0.5;
             background: #E8E4C9;
-            box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.12), -4px -4px 10px rgba(255, 255, 255, 0.8);
-            transition: all 0.2s ease;
-            color: #3E2723;
         }
-        .btn-3d:active:not(:disabled) {
-            box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.12), inset -4px -4px 10px rgba(255, 255, 255, 0.8);
+        .card-completed .block-title {
+            text-decoration: line-through;
+            color: #8c7b78;
         }
-        .btn-3d:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-        .btn-dark {
-             background-color: #3E2723;
-             color: #F5F3EB;
-        }
+
         .checkbox-custom {
             appearance: none;
-            width: 24px;
-            height: 24px;
+            width: 28px;
+            height: 28px;
             border: 2px solid #3E2723;
             border-radius: 6px;
             outline: none;
             cursor: pointer;
             position: relative;
             background: transparent;
+            flex-shrink: 0;
+            transition: all 0.2s;
         }
         .checkbox-custom:checked {
             background-color: #3E2723;
+            border-color: #3E2723;
         }
         .checkbox-custom:checked::after {
             content: '✔';
@@ -69,13 +66,8 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            font-size: 16px;
+            font-size: 18px;
         }
-        
-        /* Utility classes to mirror React state changes */
-        .hidden-element { display: none !important; }
-        .block-element { display: block !important; }
-        .flex-element { display: flex !important; }
         
         .speaker-adriele { background-color: #3E2723; color: #F5F3EB; }
         .speaker-aline { background-color: #D4AF37; color: #3E2723; }
@@ -84,92 +76,24 @@
 </head>
 <body class="min-h-screen pb-32">
 
-    <!-- Header -->
-    <header class="p-8 border-b border-[#3E2723]/10">
-        <h1 class="font-serif-title text-4xl font-semibold capitalize text-[#3E2723]">Sem Plano B</h1>
-        <p class="text-sm uppercase tracking-widest opacity-70 mt-2">Episódio 01 - Colinha de Gravação</p>
+    <!-- Header Fixo -->
+    <header class="p-6 md:p-8 border-b border-[#3E2723]/10 sticky top-0 bg-[#EFEBE4] z-50 shadow-sm">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <div>
+                <h1 class="font-extrabold text-2xl md:text-3xl uppercase tracking-tight text-[#3E2723]">Sem Plano B</h1>
+                <p class="text-xs md:text-sm uppercase tracking-widest font-semibold opacity-70 mt-1">Episódio 01 - Roteiro de Gravação</p>
+            </div>
+            <div class="text-sm font-bold text-[#3E2723] uppercase tracking-widest bg-white/50 px-4 py-2 rounded-lg">
+                <span id="progress-counter">0</span> / 9 Abordados
+            </div>
+        </div>
     </header>
 
-    <!-- Main Content Layout -->
-    <main class="p-8 flex flex-col md:flex-row gap-10 max-w-7xl mx-auto w-full h-full items-start">
-        
-        <!-- Sidebar Structure -->
-        <aside class="w-full md:w-1/3 flex flex-col gap-4 sticky top-8" id="sidebar-container">
-            <h2 class="font-serif-title text-2xl mb-2">Estrutura</h2>
-            <!-- Sidebar items will be injected here by JS -->
-        </aside>
-
-        <!-- Active Stage (A Colinha) -->
-        <section class="w-full md:w-2/3 flex flex-col gap-6">
-            <div class="card-matte rounded-3xl p-8 md:p-12 relative text-left">
-                
-                <!-- Top Indicator -->
-                <div class="flex flex-wrap gap-4 justify-between items-center mb-8 pb-6 border-b border-[#3E2723]/10">
-                    <span id="speaker-badge" class="px-6 py-2 rounded-full font-bold uppercase tracking-widest text-sm shadow-sm">
-                        <!-- Speaker injected here -->
-                    </span>
-
-                    <!-- Toggle Concluído -->
-                    <label class="flex items-center gap-3 cursor-pointer p-2 rounded-lg hover:bg-[#3E2723]/5 transition">
-                        <input 
-                            type="checkbox" 
-                            id="completion-checkbox"
-                            class="checkbox-custom"
-                        />
-                        <span id="completion-label" class="font-bold uppercase tracking-widest text-sm">
-                            Marcar como Abordado
-                        </span>
-                    </label>
-                </div>
-
-                <!-- Context / Colinha -->
-                <h2 id="block-title" class="font-serif-title text-4xl mb-8 capitalize text-[#3E2723]">
-                    <!-- Title injected here -->
-                </h2>
-                
-                <div class="mb-10 space-y-4">
-                    <h3 class="text-sm uppercase tracking-widest font-bold opacity-60 mb-2">Sua Colinha:</h3>
-                    <ul id="block-context" class="list-disc pl-5 space-y-3">
-                        <!-- Context items injected here -->
-                    </ul>
-                </div>
-
-                <!-- Calligraphy Highlight -->
-                <div class="my-10 p-8 border-l-4 border-[#D4AF37] bg-[#3E2723]/5 rounded-r-2xl">
-                    <p id="block-highlight" class="font-calligraphy text-[#3E2723]">
-                        <!-- Highlight injected here -->
-                    </p>
-                </div>
-
-                <!-- Hook / Transition -->
-                <div class="mt-8 bg-brown-matte p-8 rounded-2xl text-[#F5F3EB]">
-                    <p class="text-sm uppercase tracking-widest opacity-70 mb-2 neon-gold flex items-center gap-2">
-                        <span>Passar a bola para:</span>
-                        <strong id="block-hook-to" class="text-white text-lg"><!-- Hook to injected here --></strong>
-                    </p>
-                    <p id="block-hook" class="font-serif-title text-3xl leading-snug mt-4">
-                        <!-- Hook injected here -->
-                    </p>
-                </div>
-            </div>
-
-            <!-- Controls (Flows with scroll, no overlap) -->
-            <div class="flex justify-between items-center gap-4 mt-4 bg-transparent pt-4">
-                <button 
-                    id="prev-btn"
-                    class="btn-3d w-1/2 py-5 rounded-2xl font-bold uppercase tracking-wider text-[#3E2723]"
-                >
-                    &larr; Bloco Anterior
-                </button>
-                <button 
-                    id="next-btn"
-                    class="btn-3d btn-dark w-1/2 py-5 rounded-2xl font-bold uppercase tracking-wider"
-                >
-                    Próximo Bloco &rarr;
-                </button>
-            </div>
-        </section>
-
+    <!-- Main Content (Lista de Rolagem) -->
+    <main class="p-6 md:p-8 max-w-4xl mx-auto w-full h-full">
+        <div id="blocks-container" class="flex flex-col gap-10">
+            <!-- Os blocos serão injetados aqui pelo JavaScript -->
+        </div>
     </main>
 
     <script>
@@ -263,7 +187,7 @@
             {
                 id: 7,
                 speaker: 'Adriele',
-                title: 'História Pessoal no Campo de Batalha',
+                title: 'História Pessoal no Campo',
                 context: [
                     'Engate contando a sua própria história.',
                     'Traga as suas vivências da época em que era corretora de imóveis.',
@@ -299,133 +223,107 @@
             }
         ];
 
-        let currentStep = 0;
-        let completedBlocks = new Set();
+        let completedCount = 0;
+        const container = document.getElementById('blocks-container');
+        const progressCounter = document.getElementById('progress-counter');
 
-        // DOM Elements
-        const sidebarContainer = document.getElementById('sidebar-container');
-        const speakerBadge = document.getElementById('speaker-badge');
-        const completionCheckbox = document.getElementById('completion-checkbox');
-        const completionLabel = document.getElementById('completion-label');
-        const blockTitle = document.getElementById('block-title');
-        const blockContext = document.getElementById('block-context');
-        const blockHighlight = document.getElementById('block-highlight');
-        const blockHookTo = document.getElementById('block-hook-to');
-        const blockHook = document.getElementById('block-hook');
-        const prevBtn = document.getElementById('prev-btn');
-        const nextBtn = document.getElementById('next-btn');
+        function renderBlocks() {
+            scriptBlocks.forEach((block) => {
+                let speakerClass = 'speaker-both';
+                if (block.speaker === 'Adriele') speakerClass = 'speaker-adriele';
+                if (block.speaker === 'Aline') speakerClass = 'speaker-aline';
 
-        function renderSidebar() {
-            // Keep the title
-            sidebarContainer.innerHTML = '<h2 class="font-serif-title text-2xl mb-2">Estrutura</h2>';
-            
-            scriptBlocks.forEach((block, index) => {
-                const isDone = completedBlocks.has(index);
-                const isActive = currentStep === index;
-                
-                const div = document.createElement('div');
-                div.className = `p-4 rounded-xl cursor-pointer transition-all border-l-4 flex justify-between items-center ${
-                    isActive 
-                        ? 'bg-brown-matte text-[#F5F3EB] border-[#D4AF37]' 
-                        : 'card-matte text-[#3E2723] border-transparent hover:border-[#3E2723]/30'
-                }`;
-                div.onclick = () => {
-                    currentStep = index;
-                    updateUI();
-                };
+                const blockDiv = document.createElement('div');
+                blockDiv.className = 'card-matte rounded-3xl p-6 md:p-10 relative text-left flex flex-col';
+                blockDiv.id = `block-${block.id}`;
 
-                const contentDiv = document.createElement('div');
-                contentDiv.innerHTML = `
-                    <div class="text-xs uppercase tracking-widest opacity-70 mb-1">Bloco ${block.id}</div>
-                    <div class="font-semibold ${isDone && !isActive ? 'line-through opacity-60' : ''}">
+                blockDiv.innerHTML = `
+                    <!-- Top Indicator (Apenas Identificação) -->
+                    <div class="flex flex-wrap gap-4 justify-between items-center mb-6 pb-4 border-b border-[#3E2723]/10">
+                        <div class="flex items-center gap-3">
+                            <span class="bg-[#3E2723]/10 text-[#3E2723] px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-widest">
+                                Bloco ${block.id}
+                            </span>
+                        </div>
+                        <span class="px-5 py-2 rounded-full font-bold uppercase tracking-widest text-sm shadow-sm ${speakerClass}">
+                            FALA: ${block.speaker}
+                        </span>
+                    </div>
+
+                    <!-- Block Title -->
+                    <h2 class="font-bold text-3xl md:text-4xl mb-6 uppercase text-[#3E2723] block-title transition-all">
                         ${block.title}
+                    </h2>
+                    
+                    <!-- Context / Colinha -->
+                    <div class="mb-8 space-y-4">
+                        <ul class="list-disc pl-5 space-y-3 font-medium">
+                            ${block.context.map(line => `<li class="text-lg md:text-xl leading-relaxed opacity-90">${line}</li>`).join('')}
+                        </ul>
+                    </div>
+
+                    <!-- Highlight -->
+                    <div class="my-6 p-6 md:p-8 border-l-4 border-[#D4AF37] bg-[#3E2723]/5 rounded-r-2xl">
+                        <p class="font-bold text-xl md:text-2xl uppercase text-[#3E2723] leading-snug tracking-wide">
+                            "${block.highlight}"
+                        </p>
+                    </div>
+
+                    <!-- Hook / Transition -->
+                    <div class="mt-4 bg-brown-matte p-6 md:p-8 rounded-t-2xl">
+                        <p class="text-sm uppercase tracking-widest opacity-70 mb-2 neon-gold flex items-center gap-2 font-bold">
+                            <span>Passar a bola para:</span>
+                            <strong class="text-white text-lg">${block.hookTo}</strong>
+                        </p>
+                        <p class="font-bold text-2xl md:text-3xl leading-snug mt-3">
+                            "${block.hook}"
+                        </p>
+                    </div>
+
+                    <!-- Checkbox NO FINAL do bloco -->
+                    <div class="bg-[#E8E4C9] p-4 rounded-b-2xl border-t border-[#3E2723]/20 flex justify-center md:justify-end">
+                        <label class="flex items-center gap-3 cursor-pointer py-2 px-4 rounded-xl hover:bg-black/5 transition-colors border border-transparent hover:border-[#3E2723]/20 select-none w-full md:w-auto justify-center">
+                            <input 
+                                type="checkbox" 
+                                class="checkbox-custom block-checkbox"
+                                data-id="${block.id}"
+                            />
+                            <span class="font-extrabold uppercase tracking-widest text-sm text-status text-[#3E2723]">
+                                Marcar como Abordado
+                            </span>
+                        </label>
                     </div>
                 `;
-                div.appendChild(contentDiv);
 
-                if (isDone) {
-                    const checkSpan = document.createElement('span');
-                    checkSpan.className = 'text-[#D4AF37] font-bold text-lg';
-                    checkSpan.innerText = '✓';
-                    div.appendChild(checkSpan);
-                }
+                container.appendChild(blockDiv);
+            });
 
-                sidebarContainer.appendChild(div);
+            document.querySelectorAll('.block-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', (e) => {
+                    const blockId = e.target.getAttribute('data-id');
+                    const card = document.getElementById(`block-${blockId}`);
+                    const statusText = card.querySelector('.text-status');
+                    
+                    if (e.target.checked) {
+                        card.classList.add('card-completed');
+                        statusText.innerText = 'Abordado ✓';
+                        statusText.classList.add('text-[#D4AF37]');
+                        completedCount++;
+                    } else {
+                        card.classList.remove('card-completed');
+                        statusText.innerText = 'Marcar como Abordado';
+                        statusText.classList.remove('text-[#D4AF37]');
+                        completedCount--;
+                    }
+                    
+                    progressCounter.innerText = completedCount;
+                });
             });
         }
 
-        function updateUI() {
-            const activeBlock = scriptBlocks[currentStep];
-            const isCompleted = completedBlocks.has(currentStep);
-
-            // Update Speaker Badge
-            speakerBadge.innerText = `FALA: ${activeBlock.speaker}`;
-            speakerBadge.className = 'px-6 py-2 rounded-full font-bold uppercase tracking-widest text-sm shadow-sm ';
-            if (activeBlock.speaker === 'Adriele') {
-                speakerBadge.classList.add('speaker-adriele');
-            } else if (activeBlock.speaker === 'Aline') {
-                speakerBadge.classList.add('speaker-aline');
-            } else {
-                speakerBadge.classList.add('speaker-both');
-            }
-
-            // Update Checkbox
-            completionCheckbox.checked = isCompleted;
-            completionLabel.innerText = isCompleted ? 'Abordado' : 'Marcar como Abordado';
-
-            // Update Main Content
-            blockTitle.innerText = activeBlock.title;
-            
-            blockContext.innerHTML = '';
-            activeBlock.context.forEach(line => {
-                const li = document.createElement('li');
-                li.className = 'text-xl leading-relaxed opacity-90';
-                li.innerText = line;
-                blockContext.appendChild(li);
-            });
-
-            blockHighlight.innerText = `"${activeBlock.highlight}"`;
-            blockHookTo.innerText = activeBlock.hookTo;
-            blockHook.innerText = `"${activeBlock.hook}"`;
-
-            // Update Buttons
-            prevBtn.disabled = currentStep === 0;
-            nextBtn.disabled = currentStep === scriptBlocks.length - 1;
-
-            // Update Sidebar visually
-            renderSidebar();
-        }
-
-        // Event Listeners
-        completionCheckbox.addEventListener('change', () => {
-            if (completionCheckbox.checked) {
-                completedBlocks.add(currentStep);
-            } else {
-                completedBlocks.delete(currentStep);
-            }
-            updateUI();
-        });
-
-        prevBtn.addEventListener('click', () => {
-            if (currentStep > 0) {
-                currentStep--;
-                updateUI();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-        });
-
-        nextBtn.addEventListener('click', () => {
-            if (currentStep < scriptBlocks.length - 1) {
-                currentStep++;
-                updateUI();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-        });
-
-        // Initialize
-        updateUI();
-
+        renderBlocks();
     </script>
 </body>
 </html>
+
 
